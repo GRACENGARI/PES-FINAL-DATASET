@@ -1,0 +1,249 @@
+MICROGRID OPERATIONAL DATA WITH MULTI-HORIZON FORECASTING TARGETS AND FAULT SCENARIOS
+
+====================================================================================
+ABSTRACT
+====================================================================================
+
+Modern microgrids face a critical challenge: maintaining stable, economical performance despite simultaneous forecasting uncertainties and unexpected system disturbances. Current AI research treats forecasting, fault detection, and control optimization as separate problems, missing the complex interdependencies that define real-world operation. Existing datasets either provide high-quality renewable data under normal conditions, isolated fault events without operational context, or simplified control scenarios assuming perfect forecasts—but none capture all three dimensions simultaneously.
+
+This dataset addresses this fundamental gap by providing integrated microgrid operational data that combines realistic multi-horizon forecasting targets (15min to 24hr ahead), comprehensive fault scenarios with temporal evolution signatures, and complete operational context showing how disturbances and uncertainties interact. The dataset contains time-series measurements at 15-minute resolution with 33 features including solar PV generation (0-500 kW), load demand (60-450 kW), battery storage dynamics (SOC, SOH, power), grid interactions, environmental conditions, equipment temperatures, economic parameters, and data quality indicators.
+
+Uniquely, the dataset includes seven fault types (sensor failures, inverter trips, grid problems, battery faults, heat waves, cyber attacks) embedded within continuous operation, enabling research on fault detection with realistic pre-fault signatures and post-fault recovery. Multi-horizon forecasting targets for solar power, load demand, and net load enable benchmarking of prediction models under both normal and disturbed conditions. Battery state tracking (SOC 0-100%, SOH 95-100%) and time-of-use pricing ($0.08-$0.15/kWh) provide complete context for energy management optimization research.
+
+This integrated dataset enables development of robust AI systems that can simultaneously forecast, detect faults, and optimize control—bridging the gap between laboratory accuracy and real-world deployment where equipment failures occur 10-30 times annually. It provides standardized benchmarks for comparing multi-task learning approaches, transfer learning across operational regimes, and resilient control strategies that maintain performance during disturbances.
+
+====================================================================================
+DATASET OVERVIEW
+====================================================================================
+
+This dataset provides comprehensive operational data from a realistic microgrid system, capturing the complex interactions between solar photovoltaic generation, battery energy storage, load demand, and grid connectivity. The data spans multiple days starting from June 1, 2022, with measurements recorded at 15-minute intervals, resulting in 96 data points per day.
+
+====================================================================================
+DATASET STRUCTURE
+====================================================================================
+
+Format: CSV (Comma-Separated Values)
+Temporal Resolution: 15 minutes
+Total Features: 33 columns
+Data Type: Time-series operational data
+File Size: Suitable for machine learning and optimization research
+
+====================================================================================
+DETAILED FEATURE DESCRIPTION
+====================================================================================
+
+1. TEMPORAL INFORMATION
+   - timestamp: Date and time of measurement (YYYY-MM-DD HH:MM:SS format)
+
+2. POWER GENERATION & CONSUMPTION (kW)
+   - solar_power_kw: Instantaneous solar PV power generation (0 to ~500 kW)
+   - load_demand_kw: Total electrical load demand (60 to ~450 kW)
+   - battery_power_kw: Battery charging (+) or discharging (-) power (-100 to +100 kW)
+   - grid_power_kw: Power imported from (+) or exported to (-) the grid
+   - net_load: Net load after solar generation (load_demand - solar_power)
+
+3. BATTERY STATE PARAMETERS
+   - battery_soc_percent: State of Charge (0-100%)
+   - battery_soh: State of Health (95-100%), indicating battery degradation
+   - battery_temp_c: Battery temperature in Celsius
+   - soc_at_limit: Binary flag indicating if battery SOC is at operational limits (0 or 1)
+
+4. GRID QUALITY INDICATORS
+   - grid_voltage_pu: Grid voltage in per-unit (typically 0.9-1.1 pu)
+   - grid_frequency_hz: Grid frequency in Hertz (typically 49.8-50.2 Hz)
+
+5. ENVIRONMENTAL CONDITIONS
+   - temperature: Ambient temperature in Celsius
+   - irradiance: Solar irradiance in W/m² (0 during night, up to ~1500 W/m² during day)
+
+6. EQUIPMENT TEMPERATURES (°C)
+   - pv_temp_c: Photovoltaic panel temperature
+   - inverter_temp_c: Inverter temperature
+   
+7. ECONOMIC PARAMETERS
+   - electricity_price_per_kwh: Real-time electricity price ($/kWh), varies between $0.08-$0.15
+   - operational_cost_usd: Operational cost in USD for the time interval
+
+8. DATA QUALITY INDICATORS
+   - data_quality: Binary flag (0 = poor quality, 1 = good quality)
+   - quality_mismatch: Binary flag indicating data quality issues (0 or 1)
+
+9. MULTI-HORIZON FORECASTING TARGETS - SOLAR POWER (kW)
+   - solar_target_15min: Solar power forecast 15 minutes ahead
+   - solar_target_1hr: Solar power forecast 1 hour ahead
+   - solar_target_4hr: Solar power forecast 4 hours ahead
+   - solar_target_24hr: Solar power forecast 24 hours ahead
+
+10. MULTI-HORIZON FORECASTING TARGETS - LOAD DEMAND (kW)
+    - load_target_15min: Load demand forecast 15 minutes ahead
+    - load_target_1hr: Load demand forecast 1 hour ahead
+    - load_target_4hr: Load demand forecast 4 hours ahead
+    - load_target_24hr: Load demand forecast 24 hours ahead
+
+11. MULTI-HORIZON FORECASTING TARGETS - NET LOAD (kW)
+    - netload_target_15min: Net load forecast 15 minutes ahead
+    - netload_target_1hr: Net load forecast 1 hour ahead
+    - netload_target_4hr: Net load forecast 4 hours ahead
+    - netload_target_24hr: Net load forecast 24 hours ahead
+    Note: Some values show -500.0 as placeholder for unavailable forecasts
+
+12. FAULT AND ANOMALY INDICATORS
+    - fault_active: Binary flag indicating if a fault is currently active (0 or 1)
+    - fault_type: Categorical variable indicating the type of fault or operational condition:
+      * normal: Normal operation (majority of data)
+      * sensor_failure: Sensor malfunction or measurement error
+      * inverter_trip: Inverter protection activation or shutdown
+      * grid_problem: Grid voltage/frequency issues or disturbances
+      * battery_fault: Battery management system faults
+      * heat_wave: Extreme temperature conditions affecting operation
+      * cyber_attack: Simulated cybersecurity incident
+
+====================================================================================
+KEY DATASET CHARACTERISTICS
+====================================================================================
+
+REALISTIC OPERATIONAL PATTERNS:
+- Diurnal solar generation cycles (zero at night, peak during midday)
+- Variable load demand patterns reflecting realistic consumption
+- Battery cycling behavior with SOC management (0-100%)
+- Grid interaction showing import/export dynamics
+- Time-of-use electricity pricing (lower at night: $0.08/kWh, higher during day: $0.15/kWh)
+
+FAULT SCENARIOS:
+The dataset includes multiple fault types occurring at different timestamps, enabling:
+- Fault detection algorithm development
+- Anomaly detection research
+- Resilient control strategy testing
+- Cybersecurity analysis for smart grids
+
+FORECASTING CAPABILITIES:
+Multi-horizon targets (15min, 1hr, 4hr, 24hr) for three critical variables:
+- Solar power forecasting
+- Load demand forecasting
+- Net load forecasting
+These targets enable benchmarking of short-term to day-ahead prediction models
+
+ENERGY MANAGEMENT INSIGHTS:
+- Battery charging during low-price/high-solar periods
+- Battery discharging during high-price/low-solar periods
+- Grid interaction optimization based on pricing
+- Peak shaving and load shifting opportunities
+
+====================================================================================
+POTENTIAL RESEARCH APPLICATIONS
+====================================================================================
+
+1. FORECASTING & PREDICTION
+   - Short-term solar power forecasting (15min to 24hr ahead)
+   - Load demand prediction using historical patterns
+   - Net load forecasting for energy management
+   - Multi-horizon probabilistic forecasting
+   - Deep learning models (LSTM, GRU, Transformers) for time-series prediction
+
+2. ENERGY MANAGEMENT & OPTIMIZATION
+   - Optimal battery charging/discharging strategies
+   - Economic dispatch and cost minimization
+   - Peak demand management
+   - Grid import/export optimization
+   - Model Predictive Control (MPC) development
+   - Reinforcement learning for energy management
+
+3. FAULT DETECTION & DIAGNOSIS
+   - Supervised learning for fault classification
+   - Anomaly detection using unsupervised methods
+   - Early warning systems for equipment failures
+   - Sensor validation and data quality assessment
+   - Cybersecurity threat detection
+
+4. BATTERY MANAGEMENT
+   - State of Charge (SOC) estimation and prediction
+   - State of Health (SOH) degradation analysis
+   - Battery lifetime optimization
+   - Thermal management studies
+   - Charging strategy optimization
+
+5. GRID INTEGRATION STUDIES
+   - Voltage and frequency stability analysis
+   - Power quality assessment
+   - Grid support services (frequency regulation, voltage support)
+   - Demand response program evaluation
+
+6. MACHINE LEARNING & AI
+   - Feature engineering for energy systems
+   - Transfer learning across different time horizons
+   - Ensemble methods for improved predictions
+   - Explainable AI for energy management decisions
+   - Digital twin development for microgrids
+
+7. ECONOMIC ANALYSIS
+   - Cost-benefit analysis of battery storage
+   - Time-of-use pricing optimization
+   - Revenue generation from grid services
+   - Investment decision support
+
+====================================================================================
+DATA QUALITY & PREPROCESSING NOTES
+====================================================================================
+
+- The dataset includes a 'data_quality' flag to identify potentially unreliable measurements
+- Some forecasting targets contain -500.0 as a placeholder indicating unavailable predictions
+- Fault scenarios are clearly labeled, allowing for supervised learning approaches
+- Temperature extremes (heat_wave events) show realistic impacts on equipment temperatures
+- Grid disturbances show corresponding voltage/frequency deviations from nominal values
+- Battery SOC constraints are enforced (0-100% range with limit flags)
+
+====================================================================================
+TECHNICAL SPECIFICATIONS
+====================================================================================
+
+Microgrid Components:
+- Solar PV System: Up to ~500 kW capacity
+- Battery Energy Storage: 100 kW power rating, SOC range 0-100%
+- Load Range: 60-450 kW
+- Grid Connection: Bidirectional power flow capability
+
+Measurement Accuracy:
+- Power measurements: kW resolution
+- SOC/SOH: Percentage values
+- Voltage: Per-unit system
+- Frequency: Hz with high precision
+- Temperature: Celsius with decimal precision
+- Irradiance: W/m²
+
+====================================================================================
+CITATION & USAGE
+====================================================================================
+
+This dataset is suitable for academic research, algorithm development, and educational purposes in the fields of:
+- Renewable Energy Systems
+- Smart Grids and Microgrids
+- Energy Storage Systems
+- Power Systems Engineering
+- Machine Learning for Energy Applications
+- Control Systems and Optimization
+
+Researchers using this dataset can develop and validate:
+- Forecasting models with quantifiable accuracy metrics
+- Energy management algorithms with economic performance evaluation
+- Fault detection systems with labeled ground truth
+- Battery management strategies with realistic operational constraints
+
+====================================================================================
+DATASET ADVANTAGES
+====================================================================================
+
+✓ High temporal resolution (15-minute intervals)
+✓ Comprehensive feature set (33 variables)
+✓ Multi-horizon forecasting targets included
+✓ Realistic fault scenarios with labels
+✓ Economic parameters for cost optimization studies
+✓ Battery degradation tracking (SOH)
+✓ Environmental conditions included
+✓ Grid quality indicators for stability analysis
+✓ Ready for machine learning applications
+✓ Suitable for both supervised and unsupervised learning
+✓ Enables end-to-end microgrid simulation validation
+
+====================================================================================
+
+This dataset bridges the gap between theoretical microgrid research and practical implementation by providing realistic operational data with comprehensive measurements, enabling researchers to develop, test, and validate advanced algorithms for next-generation smart grid systems.

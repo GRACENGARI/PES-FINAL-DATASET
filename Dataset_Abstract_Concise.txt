@@ -1,0 +1,112 @@
+MICROGRID OPERATIONAL DATA WITH MULTI-HORIZON FORECASTING TARGETS AND FAULT SCENARIOS
+
+====================================================================================
+ABSTRACT
+====================================================================================
+
+Modern microgrids face a critical challenge: maintaining stable, economical performance despite simultaneous forecasting uncertainties and unexpected system disturbances. Current AI research treats forecasting, fault detection, and control optimization as separate problems, missing the complex interdependencies that define real-world operation. Existing datasets either provide high-quality renewable data under normal conditions, isolated fault events without operational context, or simplified control scenarios assuming perfect forecasts—but none capture all three dimensions simultaneously.
+
+This dataset addresses this fundamental gap by providing integrated microgrid operational data that combines realistic multi-horizon forecasting targets (15min to 24hr ahead), comprehensive fault scenarios with temporal evolution signatures, and complete operational context showing how disturbances and uncertainties interact. The dataset contains time-series measurements at 15-minute resolution with 33 features including solar PV generation (0-500 kW), load demand (60-450 kW), battery storage dynamics (SOC, SOH, power), grid interactions, environmental conditions, equipment temperatures, economic parameters, and data quality indicators.
+
+Uniquely, the dataset includes seven fault types (sensor failures, inverter trips, grid problems, battery faults, heat waves, cyber attacks) embedded within continuous operation, enabling research on fault detection with realistic pre-fault signatures and post-fault recovery. Multi-horizon forecasting targets for solar power, load demand, and net load enable benchmarking of prediction models under both normal and disturbed conditions. Battery state tracking (SOC 0-100%, SOH 95-100%) and time-of-use pricing ($0.08-$0.15/kWh) provide complete context for energy management optimization research.
+
+This integrated dataset enables development of robust AI systems that can simultaneously forecast, detect faults, and optimize control—bridging the gap between laboratory accuracy and real-world deployment where equipment failures occur 10-30 times annually. It provides standardized benchmarks for comparing multi-task learning approaches, transfer learning across operational regimes, and resilient control strategies that maintain performance during disturbances.
+
+====================================================================================
+KEY FEATURES
+====================================================================================
+
+• Temporal Resolution: 15-minute intervals
+• Total Features: 33 columns
+• Format: CSV time-series data
+• Duration: Multiple days starting June 1, 2022
+
+POWER MEASUREMENTS:
+- Solar PV generation: 0-500 kW
+- Load demand: 60-450 kW  
+- Battery power: -100 to +100 kW (charging/discharging)
+- Grid power: Bidirectional flow
+- Net load: Load minus solar generation
+
+BATTERY STORAGE:
+- State of Charge (SOC): 0-100%
+- State of Health (SOH): 95-100%
+- Battery temperature monitoring
+- SOC limit indicators
+
+FORECASTING TARGETS (4 horizons for each):
+- Solar power: 15min, 1hr, 4hr, 24hr ahead
+- Load demand: 15min, 1hr, 4hr, 24hr ahead
+- Net load: 15min, 1hr, 4hr, 24hr ahead
+
+FAULT SCENARIOS (7 types):
+- Normal operation (baseline)
+- Sensor failures
+- Inverter trips
+- Grid problems (voltage/frequency)
+- Battery faults
+- Heat wave conditions
+- Cyber attacks
+
+OPERATIONAL CONTEXT:
+- Grid voltage and frequency
+- Ambient temperature and solar irradiance
+- Equipment temperatures (PV, battery, inverter)
+- Time-of-use electricity pricing ($0.08-$0.15/kWh)
+- Operational costs
+- Data quality indicators
+
+====================================================================================
+RESEARCH APPLICATIONS
+====================================================================================
+
+1. INTEGRATED AI SYSTEMS
+   - Multi-task learning combining forecasting, fault detection, and optimization
+   - Robust models that maintain performance during disturbances
+   - Transfer learning across normal and fault conditions
+
+2. FORECASTING UNDER UNCERTAINTY
+   - Short-term to day-ahead solar and load prediction
+   - Forecast accuracy during equipment faults
+   - Probabilistic forecasting with confidence intervals
+
+3. FAULT DETECTION & DIAGNOSIS
+   - Early warning systems using pre-fault signatures
+   - Classification of multiple fault types
+   - Anomaly detection with reduced false alarms
+
+4. ENERGY MANAGEMENT OPTIMIZATION
+   - Battery charging/discharging strategies
+   - Economic dispatch with time-of-use pricing
+   - Reinforcement learning for control under uncertainty
+
+5. RESILIENT CONTROL
+   - Control strategies that adapt to faults
+   - Performance maintenance during disturbances
+   - Grid support during abnormal conditions
+
+6. STANDARDIZED BENCHMARKING
+   - Compare forecasting models across operational regimes
+   - Evaluate fault detection with realistic operational variability
+   - Test optimization algorithms under realistic constraints
+
+====================================================================================
+DATASET ADVANTAGES
+====================================================================================
+
+✓ First dataset integrating forecasting, faults, and control context
+✓ Realistic fault scenarios embedded in continuous operation
+✓ Multi-horizon forecasting targets for benchmarking
+✓ Complete operational context (economic, environmental, equipment)
+✓ Battery degradation tracking (SOH)
+✓ Pre-fault and post-fault signatures for early warning systems
+✓ Time-of-use pricing for economic optimization
+✓ High temporal resolution (15-minute intervals)
+✓ Ready for machine learning and deep learning applications
+✓ Enables development of deployment-ready AI systems
+
+====================================================================================
+IMPACT
+====================================================================================
+
+This dataset bridges the critical gap between laboratory AI performance and real-world deployment. By providing integrated data that captures the interdependencies between forecasting uncertainties, equipment faults, and operational decisions, it enables researchers to develop AI systems that are robust, reliable, and ready for practical microgrid applications. The dataset supports the development of next-generation intelligent microgrids that can maintain stable, economical operation despite the inevitable uncertainties and disturbances of real-world conditions.

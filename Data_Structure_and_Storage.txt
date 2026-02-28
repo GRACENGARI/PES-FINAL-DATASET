@@ -1,0 +1,192 @@
+RECORDS AND STORAGE
+
+====================================================================================
+HOW THE DATA FILES ARE STRUCTURED
+====================================================================================
+
+The dataset consists of a single CSV (Comma-Separated Values) file organized as a time-series table with rows representing temporal measurements and columns representing different features.
+
+FILE STRUCTURE:
+- 1 CSV file: microgrid_data_realistic.csv
+- Header row: Contains 33 column names
+- Data rows: Each row represents one 15-minute time interval
+- Chronological order: Rows are sorted by timestamp from earliest to latest
+- No missing rows: Continuous time series with no gaps
+
+TABLE STRUCTURE:
+┌─────────────────────┬──────────────┬──────────────┬─────────────┬─────┬──────────────┐
+│ timestamp           │ solar_power  │ load_demand  │ battery_soc │ ... │ fault_type   │
+├─────────────────────┼──────────────┼──────────────┼─────────────┼─────┼──────────────┤
+│ 2022-06-01 00:00:00 │ 0.0          │ 104.198      │ 43.86       │ ... │ normal       │
+│ 2022-06-01 00:15:00 │ 0.0          │ 104.059      │ 53.12       │ ... │ sensor_fail  │
+│ 2022-06-01 00:30:00 │ 0.0          │ 104.806      │ 62.39       │ ... │ normal       │
+│ ...                 │ ...          │ ...          │ ...         │ ... │ ...          │
+└─────────────────────┴──────────────┴──────────────┴─────────────┴─────┴──────────────┘
+
+COLUMN ORGANIZATION (33 columns grouped by category):
+
+1. TEMPORAL (1 column):
+   - timestamp
+
+2. POWER MEASUREMENTS (5 columns):
+   - solar_power_kw, load_demand_kw, battery_power_kw, grid_power_kw, net_load
+
+3. BATTERY STATE (2 columns):
+   - battery_soc_percent, battery_soh
+
+4. GRID QUALITY (2 columns):
+   - grid_voltage_pu, grid_frequency_hz
+
+5. ENVIRONMENTAL (2 columns):
+   - temperature, irradiance
+
+6. EQUIPMENT TEMPERATURES (3 columns):
+   - battery_temp_c, pv_temp_c, inverter_temp_c
+
+7. ECONOMIC (2 columns):
+   - electricity_price_per_kwh, operational_cost_usd
+
+8. FORECASTING TARGETS - SOLAR (4 columns):
+   - solar_target_15min, solar_target_1hr, solar_target_4hr, solar_target_24hr
+
+9. FORECASTING TARGETS - LOAD (4 columns):
+   - load_target_15min, load_target_1hr, load_target_4hr, load_target_24hr
+
+10. FORECASTING TARGETS - NET LOAD (4 columns):
+    - netload_target_15min, netload_target_1hr, netload_target_4hr, netload_target_24hr
+
+11. QUALITY AND FAULT INDICATORS (4 columns):
+    - data_quality, fault_active, fault_type, soc_at_limit, quality_mismatch
+
+ROW STRUCTURE:
+- Each row = One complete observation at a specific timestamp
+- 15-minute intervals between consecutive rows
+- 96 rows per day (24 hours × 4 measurements/hour)
+- All 33 values present in each row
+
+====================================================================================
+HOW THE DATA IS STORED
+====================================================================================
+
+STORAGE FORMAT:
+- File type: CSV (Comma-Separated Values)
+- Text encoding: UTF-8
+- Delimiter: Comma (,)
+- Line terminator: Standard newline
+- Quote character: None (no text fields require quoting except fault_type if contains special chars)
+
+PHYSICAL STORAGE:
+- Single file on disk
+- Plain text format (human-readable)
+- No compression applied
+- No binary encoding
+- Platform-independent format
+
+DATA TYPES STORAGE:
+- Timestamp: Stored as text string in format "YYYY-MM-DD HH:MM:SS"
+- Floating-point numbers: Stored as decimal text (e.g., "104.198", "0.0")
+- Integers: Stored as whole numbers (e.g., "0", "1")
+- Categorical: Stored as text strings (e.g., "normal", "sensor_failure")
+
+STORAGE EXAMPLE (Raw file content):
+timestamp,solar_power_kw,load_demand_kw,battery_soc_percent,...,fault_type
+2022-06-01 00:00:00,0.0,104.198,43.86,...,normal
+2022-06-01 00:15:00,0.0,104.059,53.1179875,...,sensor_failure
+
+STORAGE EFFICIENCY:
+- Estimated file size: ~X MB (uncompressed)
+- Can be compressed to ~X MB using ZIP/GZIP (approximately 70-80% reduction)
+- Suitable for loading entirely into memory on standard computers
+- Compatible with all major data analysis platforms
+
+FILE METADATA:
+- Filename: microgrid_data_realistic.csv
+- Extension: .csv
+- MIME type: text/csv
+- Character set: UTF-8
+- Total size: ~X MB
+
+====================================================================================
+FILE SUMMARY TABLE
+====================================================================================
+
+| Property              | Value                                                          |
+|-----------------------|----------------------------------------------------------------|
+| Filename              | microgrid_data_realistic.csv                                   |
+| Format                | CSV (Comma-Separated Values)                                   |
+| Encoding              | UTF-8                                                          |
+| Delimiter             | Comma (,)                                                      |
+| Total Rows            | X (including 1 header row)                                     |
+| Data Rows             | X (excluding header)                                           |
+| Total Columns         | 33                                                             |
+| File Size             | ~X MB (uncompressed)                                           |
+| Compressed Size       | ~X MB (ZIP/GZIP)                                               |
+| Temporal Resolution   | 15 minutes                                                     |
+| Start Date            | June 1, 2022, 00:00:00                                         |
+| Time Series Type      | Continuous (no gaps)                                           |
+| Storage Type          | Plain text                                                     |
+| Platform              | Cross-platform compatible                                      |
+
+====================================================================================
+COLUMN DETAILS TABLE
+====================================================================================
+
+| Column # | Column Name              | Data Type | Storage Format     | Unit      | Example Value        |
+|----------|--------------------------|-----------|--------------------|-----------|--------------------- |
+| 1        | timestamp                | String    | Text               | DateTime  | 2022-06-01 00:00:00  |
+| 2        | solar_power_kw           | Float     | Decimal text       | kW        | 0.0                  |
+| 3        | load_demand_kw           | Float     | Decimal text       | kW        | 104.198              |
+| 4        | battery_soc_percent      | Float     | Decimal text       | %         | 43.86                |
+| 5        | battery_power_kw         | Float     | Decimal text       | kW        | -77.962              |
+| 6        | grid_power_kw            | Float     | Decimal text       | kW        | 182.16               |
+| 7        | electricity_price_per_kwh| Float     | Decimal text       | $/kWh     | 0.08                 |
+| 8        | operational_cost_usd     | Float     | Decimal text       | USD       | -0.52                |
+| 9        | battery_soh              | Float     | Decimal text       | %         | 100.0                |
+| 10       | grid_voltage_pu          | Float     | Decimal text       | per-unit  | 0.977617688          |
+| 11       | grid_frequency_hz        | Float     | Decimal text       | Hz        | 50.00294306          |
+| 12       | temperature              | Float     | Decimal text       | °C        | 15.61704492          |
+| 13       | irradiance               | Float     | Decimal text       | W/m²      | 0.0                  |
+| 14       | battery_temp_c           | Float     | Decimal text       | °C        | 18.69                |
+| 15       | pv_temp_c                | Float     | Decimal text       | °C        | 14.72                |
+| 16       | inverter_temp_c          | Float     | Decimal text       | °C        | 26.05                |
+| 17       | data_quality             | Integer   | Whole number       | Binary    | 1                    |
+| 18       | solar_target_15min       | Float     | Decimal text       | kW        | 0.0                  |
+| 19       | solar_target_1hr         | Float     | Decimal text       | kW        | 0.0                  |
+| 20       | solar_target_4hr         | Float     | Decimal text       | kW        | 0.0                  |
+| 21       | solar_target_24hr        | Float     | Decimal text       | kW        | 0.148                |
+| 22       | load_target_15min        | Float     | Decimal text       | kW        | 104.059              |
+| 23       | load_target_1hr          | Float     | Decimal text       | kW        | 93.744               |
+| 24       | load_target_4hr          | Float     | Decimal text       | kW        | 63.75                |
+| 25       | load_target_24hr         | Float     | Decimal text       | kW        | 98.861               |
+| 26       | net_load                 | Float     | Decimal text       | kW        | 104.198              |
+| 27       | netload_target_15min     | Float     | Decimal text       | kW        | 182.103              |
+| 28       | netload_target_1hr       | Float     | Decimal text       | kW        | 164.052              |
+| 29       | netload_target_4hr       | Float     | Decimal text       | kW        | 63.75                |
+| 30       | netload_target_24hr      | Float     | Decimal text       | kW        | 98.713               |
+| 31       | fault_active             | Integer   | Whole number       | Binary    | 0                    |
+| 32       | fault_type               | String    | Text               | Category  | normal               |
+| 33       | soc_at_limit             | Integer   | Whole number       | Binary    | 0                    |
+| 34       | quality_mismatch         | Integer   | Whole number       | Binary    | 0                    |
+
+====================================================================================
+DATA ACCESS AND LOADING
+====================================================================================
+
+The CSV format allows easy access across all platforms and programming languages:
+
+PYTHON:
+import pandas as pd
+data = pd.read_csv('microgrid_data_realistic.csv')
+
+R:
+data <- read.csv('microgrid_data_realistic.csv')
+
+MATLAB:
+data = readtable('microgrid_data_realistic.csv');
+
+EXCEL/LIBREOFFICE:
+File > Open > Select CSV file
+
+The data is stored in a universally compatible format requiring no special software or proprietary tools.
+
+====================================================================================

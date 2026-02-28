@@ -1,0 +1,175 @@
+RECORDS AND STORAGE
+
+====================================================================================
+FILE SUMMARY
+====================================================================================
+
+| File Name                      | Format | Size    | Rows  | Columns | Description                                    |
+|--------------------------------|--------|---------|-------|---------|------------------------------------------------|
+| microgrid_data_realistic.csv   | CSV    | ~X MB   | X+1   | 33      | Time-series microgrid operational data with    |
+|                                |        |         |       |         | 15-minute resolution including power flows,    |
+|                                |        |         |       |         | forecasting targets, and fault labels          |
+
+Note: Row count includes 1 header row + X data records
+
+====================================================================================
+CSV FILE STRUCTURE
+====================================================================================
+
+FILENAME: microgrid_data_realistic.csv
+FORMAT: CSV (Comma-Separated Values)
+ENCODING: UTF-8
+DELIMITER: Comma (,)
+HEADER: Yes (first row contains column names)
+
+ROWS:
+- Row 1: Header row with column names
+- Rows 2+: Data records (one row per 15-minute interval)
+- Total rows: X data records + 1 header
+- Temporal resolution: 15 minutes between consecutive rows
+- Time period: Starting June 1, 2022, 00:00:00
+- Organization: Chronologically ordered by timestamp
+
+COLUMNS:
+- Total: 33 columns
+- Types: Timestamp (1), Numerical measurements (28), Binary flags (3), Categorical (1)
+
+====================================================================================
+COLUMN DESCRIPTIONS
+====================================================================================
+
+| # | Column Name              | Type    | Unit/Format        | Range/Values           | Description                                    |
+|---|--------------------------|---------|--------------------|-----------------------|------------------------------------------------|
+| 1 | timestamp                | String  | YYYY-MM-DD HH:MM:SS| 2022-06-01 onwards    | Date and time of measurement                   |
+| 2 | solar_power_kw           | Float   | kW                 | 0 to ~500             | Solar PV power generation                      |
+| 3 | load_demand_kw           | Float   | kW                 | 60 to ~450            | Total electrical load demand                   |
+| 4 | battery_soc_percent      | Float   | %                  | 0 to 100              | Battery State of Charge                        |
+| 5 | battery_power_kw         | Float   | kW                 | -100 to +100          | Battery power (- discharge, + charge)          |
+| 6 | grid_power_kw            | Float   | kW                 | Variable              | Grid power (- export, + import)                |
+| 7 | electricity_price_per_kwh| Float   | $/kWh              | 0.08 to 0.15          | Real-time electricity price                    |
+| 8 | operational_cost_usd     | Float   | USD                | Variable              | Operational cost for the interval              |
+| 9 | battery_soh              | Float   | %                  | 95 to 100             | Battery State of Health                        |
+| 10| grid_voltage_pu          | Float   | per-unit           | ~0.9 to 1.1           | Grid voltage in per-unit                       |
+| 11| grid_frequency_hz        | Float   | Hz                 | ~49.8 to 50.2         | Grid frequency                                 |
+| 12| temperature              | Float   | °C                 | Variable              | Ambient temperature                            |
+| 13| irradiance               | Float   | W/m²               | 0 to ~1500            | Solar irradiance                               |
+| 14| battery_temp_c           | Float   | °C                 | Variable              | Battery temperature                            |
+| 15| pv_temp_c                | Float   | °C                 | Variable              | PV panel temperature                           |
+| 16| inverter_temp_c          | Float   | °C                 | Variable              | Inverter temperature                           |
+| 17| data_quality             | Integer | Binary             | 0 or 1                | Data quality flag (0=poor, 1=good)             |
+| 18| solar_target_15min       | Float   | kW                 | 0 to ~500 or -500.0   | Solar power forecast 15 min ahead              |
+| 19| solar_target_1hr         | Float   | kW                 | 0 to ~500 or -500.0   | Solar power forecast 1 hour ahead              |
+| 20| solar_target_4hr         | Float   | kW                 | 0 to ~500 or -500.0   | Solar power forecast 4 hours ahead             |
+| 21| solar_target_24hr        | Float   | kW                 | 0 to ~500 or -500.0   | Solar power forecast 24 hours ahead            |
+| 22| load_target_15min        | Float   | kW                 | 60 to ~450 or -500.0  | Load demand forecast 15 min ahead              |
+| 23| load_target_1hr          | Float   | kW                 | 60 to ~450 or -500.0  | Load demand forecast 1 hour ahead              |
+| 24| load_target_4hr          | Float   | kW                 | 60 to ~450 or -500.0  | Load demand forecast 4 hours ahead             |
+| 25| load_target_24hr         | Float   | kW                 | 60 to ~450 or -500.0  | Load demand forecast 24 hours ahead            |
+| 26| net_load                 | Float   | kW                 | Variable              | Net load (load_demand - solar_power)           |
+| 27| netload_target_15min     | Float   | kW                 | Variable or -500.0    | Net load forecast 15 min ahead                 |
+| 28| netload_target_1hr       | Float   | kW                 | Variable or -500.0    | Net load forecast 1 hour ahead                 |
+| 29| netload_target_4hr       | Float   | kW                 | Variable or -500.0    | Net load forecast 4 hours ahead                |
+| 30| netload_target_24hr      | Float   | kW                 | Variable or -500.0    | Net load forecast 24 hours ahead               |
+| 31| fault_active             | Integer | Binary             | 0 or 1                | Fault active flag (0=no fault, 1=fault)        |
+| 32| fault_type               | String  | Categorical        | See below             | Type of fault or "normal"                      |
+| 33| soc_at_limit             | Integer | Binary             | 0 or 1                | Battery SOC at operational limit flag          |
+| 34| quality_mismatch         | Integer | Binary             | 0 or 1                | Data quality mismatch flag                     |
+
+====================================================================================
+CATEGORICAL VALUES
+====================================================================================
+
+FAULT_TYPE COLUMN (Column 32):
+The fault_type column contains the following categorical string values:
+
+| Value            | Description                                                    |
+|------------------|----------------------------------------------------------------|
+| normal           | Normal operation (no faults present)                           |
+| sensor_failure   | Sensor malfunction or measurement error                        |
+| inverter_trip    | Inverter protection activation or shutdown                     |
+| grid_problem     | Grid voltage/frequency disturbances                            |
+| battery_fault    | Battery management system faults                               |
+| heat_wave        | Extreme temperature conditions affecting operation             |
+| cyber_attack     | Simulated cybersecurity incident                               |
+
+====================================================================================
+SPECIAL VALUES AND CONVENTIONS
+====================================================================================
+
+MISSING DATA INDICATOR:
+- Value -500.0 in forecasting columns (18-21, 22-25, 27-30) indicates unavailable forecast data
+
+SIGN CONVENTIONS:
+- battery_power_kw (Column 5): Negative = discharging, Positive = charging
+- grid_power_kw (Column 6): Negative = export to grid, Positive = import from grid
+
+NIGHTTIME VALUES:
+- solar_power_kw (Column 2): 0.0 during nighttime hours (normal operation)
+- irradiance (Column 13): 0.0 during nighttime hours
+
+BINARY FLAGS:
+- All binary columns (17, 31, 33, 34) contain only integer values 0 or 1
+
+====================================================================================
+EXAMPLE DATA ROWS
+====================================================================================
+
+HEADER ROW:
+timestamp,solar_power_kw,load_demand_kw,battery_soc_percent,battery_power_kw,grid_power_kw,electricity_price_per_kwh,operational_cost_usd,battery_soh,grid_voltage_pu,grid_frequency_hz,temperature,irradiance,battery_temp_c,pv_temp_c,inverter_temp_c,data_quality,solar_target_15min,solar_target_1hr,solar_target_4hr,solar_target_24hr,load_target_15min,load_target_1hr,load_target_4hr,load_target_24hr,net_load,netload_target_15min,netload_target_1hr,netload_target_4hr,netload_target_24hr,fault_active,fault_type,soc_at_limit,quality_mismatch
+
+SAMPLE DATA ROW (Normal Operation):
+2022-06-01 00:00:00,0.0,104.198,43.86,-77.962,182.16,0.08,-0.52,100.0,0.977617688,50.00294306,15.61704492,0.0,18.69,14.72,26.05,1,0.0,0.0,0.0,0.148,104.059,93.744,63.75,98.861,104.198,182.103,164.052,63.75,98.713,0,normal,0,0
+
+SAMPLE DATA ROW (Fault Condition):
+2022-06-01 00:15:00,0.0,104.059,53.1179875,-78.044,182.103,0.08,-0.52,99.98617357,0.978792998,50.05166444,8.797540888,0.0,11.67,8.81,19.93,0,0.324,0.0,0.157,0.131,104.806,99.263,73.396,114.36,104.059,182.844,173.71,73.239,114.229,1,sensor_failure,0,0
+
+====================================================================================
+DATA STORAGE SPECIFICATIONS
+====================================================================================
+
+FILE PROPERTIES:
+- Storage format: Plain text CSV
+- Encoding: UTF-8
+- Line endings: Standard (platform-independent)
+- Compression: None (can be compressed for transfer)
+- Estimated file size: ~X MB (uncompressed)
+
+LOADING INSTRUCTIONS:
+
+Python (pandas):
+import pandas as pd
+data = pd.read_csv('microgrid_data_realistic.csv')
+data['timestamp'] = pd.to_datetime(data['timestamp'])
+
+R:
+data <- read.csv('microgrid_data_realistic.csv')
+data$timestamp <- as.POSIXct(data$timestamp)
+
+MATLAB:
+data = readtable('microgrid_data_realistic.csv');
+data.timestamp = datetime(data.timestamp, 'InputFormat', 'yyyy-MM-dd HH:mm:ss');
+
+Excel/LibreOffice:
+File > Open > Select CSV file (Delimiter: Comma, Encoding: UTF-8)
+
+====================================================================================
+DATA QUALITY AND INTEGRITY
+====================================================================================
+
+COMPLETENESS:
+- No missing values in measurement columns
+- All timestamps are sequential with no gaps
+- Each row contains exactly 33 columns
+
+CONSISTENCY:
+- Data types are consistent within each column
+- Timestamps are in chronological order
+- Binary flags contain only 0 or 1 values
+- Fault types are from predefined categorical set
+
+QUALITY INDICATORS:
+- Column 17 (data_quality): Flags potentially unreliable measurements
+- Column 34 (quality_mismatch): Indicates data quality issues
+- Users can filter by data_quality=1 for high-quality data only
+
+====================================================================================
